@@ -522,7 +522,7 @@
 
     const DEFAULT_PRODUCTS = CATALOG_SEED.map(([name, category, price, originalPrice, label], i) => {
       const seed = `myshop-item-${i + 1}`;
-      const mainImage = `images/a${String(i + 1).padStart(2, '0')}.jpg`;
+      const mainImage = i === 0 ? 'images/a01.jpg' : `https://picsum.photos/seed/${seed}/800/600`;
       const extraImage = `https://picsum.photos/seed/${seed}-sub/800/600`;
       return {
         id: 'p' + (i + 1),
