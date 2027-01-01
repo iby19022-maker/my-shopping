@@ -928,5 +928,135 @@
     renderNavAndFilters();
     renderProductGrid();
   </script>
+<style>
+    footer.site-footer {
+      background: #d1d5db; color: #334155; border-top: 1px solid #cbd5e1;
+      padding: 44px 14px 28px; font-size: 12.5px; line-height: 1.65;
+    }
+    .footer-inner { max-width: 1240px; margin: 0 auto; }
+    .footer-cols {
+      display: grid; grid-template-columns: 1fr 1.2fr 1fr 1.6fr; gap: 28px;
+    }
+    .footer-col h4 { margin: 0 0 12px; font-size: 13.5px; font-weight: 800; color: #1e293b; }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; }
+    .footer-col li { margin-bottom: 6px; }
+    .footer-col a, .footer-link-btn {
+      color: #475569; text-decoration: none; background: none; border: 0;
+      padding: 0; font: inherit; cursor: pointer; text-align: left;
+    }
+    .footer-col a:hover, .footer-link-btn:hover { text-decoration: underline; color: #0f172a; }
+    .footer-inquiry p { margin: 0 0 8px; color: #475569; word-break: keep-all; }
+    .footer-brand { text-align: center; margin: 28px 0 14px; font-weight: 900; font-size: 18px; color: #1e40af; letter-spacing: 0.04em; }
+    .footer-pays {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;
+      margin-bottom: 12px;
+    }
+    .pay-chip {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 4px;
+      padding: 3px 7px; font-size: 10.5px; font-weight: 900; color: #1e293b;
+    }
+    .pay-chip.kakao { background: #fee500; border-color: #eab308; }
+    .pay-chip.naver { background: #03c75a; color: #fff; border-color: #03c75a; }
+    .footer-copy { text-align: center; font-size: 11.5px; color: #475569; }
+    .floating-dock {
+      position: fixed; right: 16px; bottom: 18px; z-index: 45;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .float-btn {
+      width: 52px; height: 52px; border-radius: 12px; background: #fff;
+      border: 1px solid #cbd5e1; box-shadow: 0 6px 18px rgba(15,23,42,0.14);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; color: #1e293b; cursor: pointer;
+    }
+    .float-btn.round { border-radius: 999px; font-size: 18px; }
+    @media (max-width: 900px) {
+      .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .footer-cols { grid-template-columns: 1fr; }
+      .floating-dock { right: 10px; bottom: 12px; }
+    }
+  </style>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>모든 카테고리</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" onclick="navigateTo('home');filterCategory('kitchen');">생활용품</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="navigateTo('home');filterCategory('best');">베스트셀러 제품</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="navigateTo('home');filterCategory('recommend');">인기 상품</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="navigateTo('home');filterCategory('all');">모든 제품</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>서비스 보증</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" onclick="openFooterOrders()">주문배송 조회</button></li>
+            <li><a href="#view-home" onclick="alert('수령 후 7일 이내 반품·교환 안내를 확인해 주세요.');return false;">반품/교환에 관한 정책</a></li>
+            <li><a href="#view-home" onclick="alert('자주 묻는 질문은 고객문의센터로 문의해 주세요.');return false;">FAQ 자주 묻는 질문</a></li>
+            <li><a href="#view-home" onclick="alert('상품 선택 → 옵션 선택 → 주소 입력 → 결제 순으로 진행됩니다.');return false;">구매 절차 안내</a></li>
+            <li><a href="#view-home" onclick="alert('결제 확인 후 순차 출고됩니다.');return false;">배송</a></li>
+            <li><a href="#view-home" onclick="alert('이용약관 내용은 관리자에서 수정해 주세요.');return false;">이용약관</a></li>
+            <li><a href="#view-home" onclick="alert('수집된 연락처는 주문 처리 및 동의 범위 내에서만 활용됩니다.');return false;">개인정보처리방침</a></li>
+            <li><a href="#view-home" onclick="alert('지적 재산권 성명서 안내 페이지입니다.');return false;">지적 재산권 성명서</a></li>
+            <li><button type="button" class="footer-link-btn" onclick="openFooterOrders()">주문 이연/추적</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>우리에 대해</h4>
+          <ul>
+            <li><a href="mailto:service@mail.vibbecasa.com">고객문의센터</a></li>
+            <li><a href="#view-home" onclick="navigateTo('home');return false;">회사소개</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-inquiry">
+          <h4>문의하기</h4>
+          <p>Seller Name : 동암시티타워. </p>
+          <p>Seller Address : 서울 금천구 가산디지털2로 30</p>
+          <p>registration number : 02-332-0108</p>
+          <p>영업시간: 09:00~17:00 휴식 시간: 13:00~14:30 저희는 항상 고객님의 입장을 생각하여 가격 대비 성능이 우수하고 안전한 제품을 배달하겠습니다.</p>
+          <p>회사명: 부동산 개발 컨설턴트</p>
+          <p>회사 주소: 서울 금천구 가산디지털2로</p>
+          <p>이메일: <a href="mailto:service@naver.com">service@naver.com</a></p>
+        </div>
+      </div>
+
+      <div class="footer-brand">MY SHOP</div>
+      <div class="footer-pays" aria-label="결제수단">
+        <span class="pay-chip">AMEX</span>
+        <span class="pay-chip">JCB</span>
+        <span class="pay-chip">Mastercard</span>
+        <span class="pay-chip">Pay</span>
+        <span class="pay-chip">UnionPay</span>
+        <span class="pay-chip kakao">pay</span>
+        <span class="pay-chip naver">N Pay</span>
+        <span class="pay-chip">BC</span>
+        <span class="pay-chip">KB</span>
+      </div>
+      <div class="footer-copy">© 2027 - myshop.local All Rights Reserved</div>
+    </div>
+  </footer>
+
+  <div class="floating-dock" aria-label="빠른 메뉴">
+    <button type="button" class="float-btn" onclick="openFooterOrders()">주문 조회</button>
+    <a class="float-btn" href="mailto:service@mail.vibbecasa.com" title="고객센터 문의">상담</a>
+    <button type="button" class="float-btn round" onclick="window.scrollTo({top:0,behavior:'smooth'});" title="맨 위로">^</button>
+  </div>
+
+  <script>
+    function openFooterOrders() {
+      if (typeof isAdminAuthed === 'function' && isAdminAuthed()) {
+        openAdminModal();
+        switchAdminTab('orders');
+      } else if (typeof handleAdminButtonClick === 'function') {
+        handleAdminButtonClick();
+      }
+    }
+  </script>
 </body>
 </html>
