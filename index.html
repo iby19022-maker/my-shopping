@@ -1857,6 +1857,12 @@
 
     const ORDER_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyCs2aZiahMADJ9G9G3FT2bcY9o5dBnMot-AFk0RiWs5kZkLGAmeIGhprTwvNjfNlRw/exec'; 
 
+const BANK_INFO = {
+  bankName: '농협',
+  accountNumber: '20710252021261',
+  accountHolder: '이강일'
+};
+
 function goCheckout() {
   if (!selectedProduct) return;
 
@@ -2176,5 +2182,6 @@ function goCheckout() {
     renderProducts();
   </script>
 
+<script src="sync.js"></script>
 
 </body></html>
