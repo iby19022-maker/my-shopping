@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>마이쇼핑몰</title>
   <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
   <style>
@@ -564,13 +563,21 @@
   <main id="step-main">
     <section class="hero-wrap">
       <div class="hero-box" id="heroBox" title="PC 우클릭 / 모바일 길게 누르기로 메인 배너 사진 변경">
-        <img id="heroImg" src="images/hero/hero_01.jpg" alt="메인 배너" />
+        <img id="heroImg" src="images/hero/hero_01.jpg" alt="메인 배너">
         <div class="hero-overlay">
-          <h1 id="heroTitle">매일 쓰고 싶은 생활·주방 셀렉트</h1>
+          <h1 id="heroTitle">농촌 살리기</h1>
           <p id="heroSub">합리적인 가격과 깔끔한 구성으로 엄선한 인기 상품을 만나보세요</p>
         </div>
         <div class="hero-tip">PC 우클릭 · 모바일 길게 눌러 배너 변경</div>
-        <div class="cat-bar" id="catBar"></div>
+        <div class="cat-bar" id="catBar">
+        <button class="cat-btn active" onclick="selectCategory('홈')">홈</button>
+      
+        <button class="cat-btn " onclick="selectCategory('베스트')">베스트</button>
+      
+        <button class="cat-btn " onclick="selectCategory('주방/욕실')">주방/욕실</button>
+      
+        <button class="cat-btn " onclick="selectCategory('추천상품')">추천상품</button>
+      </div>
       </div>
     </section>
 
@@ -578,21 +585,119 @@
     <section class="container">
       <div class="section-head">
         <h2 id="listTitle">전체 상품</h2>
-        <span id="listCount" style="font-size:13px;color:var(--muted);"></span>
+        <span id="listCount" style="font-size:13px;color:var(--muted);">20개 상품</span>
       </div>
-      <div class="product-grid" id="productGridTop"></div>
+      <div class="product-grid" id="productGridTop">
+        <article class="product-card" onclick="openDetail('p1')">
+          <img class="product-thumb" src="images/products/p001_00.jpg" alt="프리미엄 리얼 헤어 토퍼" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3EHAIR%20TOPPER%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">베스트</div>
+            <h3 class="product-name">프리미엄 리얼 헤어 토퍼</h3>
+            <div class="price-row">
+              <span class="discount">33%</span>
+              <span class="price">₩39,900</span>
+              <span class="orig-price">₩59,900</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p2')">
+          <img class="product-thumb" src="images/products/p002_00.jpg" alt="스텐 주방 칼세트 6종" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3EKNIFE%20SET%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">주방/욕실</div>
+            <h3 class="product-name">스텐 주방 칼세트 6종</h3>
+            <div class="price-row">
+              <span class="discount">36%</span>
+              <span class="price">₩28,900</span>
+              <span class="orig-price">₩45,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p3')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-3/800/600" alt="규조토 흡수 발매트" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3EBATH%20MAT%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">주방/욕실</div>
+            <h3 class="product-name">규조토 흡수 발매트</h3>
+            <div class="price-row">
+              <span class="discount">34%</span>
+              <span class="price">₩15,900</span>
+              <span class="orig-price">₩24,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p4')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-4/800/600" alt="무선 진공 핸디 청소기" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3ECLEANER%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">추천상품</div>
+            <h3 class="product-name">무선 진공 핸디 청소기</h3>
+            <div class="price-row">
+              <span class="discount">38%</span>
+              <span class="price">₩42,000</span>
+              <span class="orig-price">₩68,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p5')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-5/800/600" alt="세라믹 디너 접시 세트" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3EDISH%20SET%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">주방/욕실</div>
+            <h3 class="product-name">세라믹 디너 접시 세트</h3>
+            <div class="price-row">
+              <span class="discount">31%</span>
+              <span class="price">₩34,000</span>
+              <span class="orig-price">₩49,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p6')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-6/800/600" alt="스테인리스 음식물 통" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3EFOOD%20BIN%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">주방/욕실</div>
+            <h3 class="product-name">스테인리스 음식물 통</h3>
+            <div class="price-row">
+              <span class="discount">32%</span>
+              <span class="price">₩19,800</span>
+              <span class="orig-price">₩29,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p7')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-7/800/600" alt="초고속 미니 믹서기" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3EBLENDER%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">베스트</div>
+            <h3 class="product-name">초고속 미니 믹서기</h3>
+            <div class="price-row">
+              <span class="discount">34%</span>
+              <span class="price">₩25,900</span>
+              <span class="orig-price">₩39,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p8')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-8/800/600" alt="호텔식 코마사 수건 10매" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3ETOWEL%20SET%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">주방/욕실</div>
+            <h3 class="product-name">호텔식 코마사 수건 10매</h3>
+            <div class="price-row">
+              <span class="discount">34%</span>
+              <span class="price">₩31,900</span>
+              <span class="orig-price">₩48,000</span>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- 중간 띠 배너 -->
     <section class="section-strip-banner" aria-label="기획전 띠 배너">
       <div class="strip-banner-link" onclick="selectCategory('주방/욕실')">
-        <img
-          id="stripImg"
-          class="strip-banner-img"
-          src="images/banners/bn_01_event.jpg"
-          alt="주방·욕실 기획전 띠 배너"
-          onerror="this.style.display='none';"
-        />
+        <img id="stripImg" class="strip-banner-img" src="images/banners/bn_01_event.jpg" alt="주방·욕실 기획전 띠 배너" onerror="this.style.display='none';" style="display: none;">
         <span class="strip-banner-overlay" aria-hidden="true"></span>
         <div class="strip-banner-copy">
           <span class="strip-banner-badge" id="stripBadge">기획전</span>
@@ -605,17 +710,173 @@
 
     <!-- 나머지 상품 목록 -->
     <section class="container">
-      <div class="product-grid" id="productGridBottom"></div>
+      <div class="product-grid" id="productGridBottom">
+        <article class="product-card" onclick="openDetail('p9')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-9/800/600" alt="접이식 다용도 수납박스" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3ESTORAGE%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">추천상품</div>
+            <h3 class="product-name">접이식 다용도 수납박스</h3>
+            <div class="price-row">
+              <span class="discount">33%</span>
+              <span class="price">₩22,000</span>
+              <span class="orig-price">₩33,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p10')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-10/800/600" alt="무타공 욕실 선반 2단" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3EBATH%20RACK%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">주방/욕실</div>
+            <h3 class="product-name">무타공 욕실 선반 2단</h3>
+            <div class="price-row">
+              <span class="discount">32%</span>
+              <span class="price">₩14,900</span>
+              <span class="orig-price">₩22,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p11')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-11/800/600" alt="LED 터치 스탠드 조명" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3ELED%20LAMP%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">추천상품</div>
+            <h3 class="product-name">LED 터치 스탠드 조명</h3>
+            <div class="price-row">
+              <span class="discount">33%</span>
+              <span class="price">₩27,500</span>
+              <span class="orig-price">₩41,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p12')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-12/800/600" alt="논슬립 실리콘 도마 3종" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3ECUTTING%20BOARD%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">주방/욕실</div>
+            <h3 class="product-name">논슬립 실리콘 도마 3종</h3>
+            <div class="price-row">
+              <span class="discount">35%</span>
+              <span class="price">₩18,900</span>
+              <span class="orig-price">₩29,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p13')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-13/800/600" alt="진공 보온 텀블러 500ml" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3ETUMBLER%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">베스트</div>
+            <h3 class="product-name">진공 보온 텀블러 500ml</h3>
+            <div class="price-row">
+              <span class="discount">34%</span>
+              <span class="price">₩16,500</span>
+              <span class="orig-price">₩25,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p14')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-14/800/600" alt="원터치 자동 우산" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3EUMBRELLA%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">추천상품</div>
+            <h3 class="product-name">원터치 자동 우산</h3>
+            <div class="price-row">
+              <span class="discount">34%</span>
+              <span class="price">₩13,900</span>
+              <span class="orig-price">₩21,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p15')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-15/800/600" alt="극세사 먼지털이 세트" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3EDUSTER%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">주방/욕실</div>
+            <h3 class="product-name">극세사 먼지털이 세트</h3>
+            <div class="price-row">
+              <span class="discount">34%</span>
+              <span class="price">₩11,900</span>
+              <span class="orig-price">₩18,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p16')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-16/800/600" alt="강화유리 밀폐용기 8종" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3EGLASS%20BOX%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">베스트</div>
+            <h3 class="product-name">강화유리 밀폐용기 8종</h3>
+            <div class="price-row">
+              <span class="discount">32%</span>
+              <span class="price">₩36,900</span>
+              <span class="orig-price">₩54,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p17')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-17/800/600" alt="다용도 철제 트롤리 3단" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3ETROLLEY%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">추천상품</div>
+            <h3 class="product-name">다용도 철제 트롤리 3단</h3>
+            <div class="price-row">
+              <span class="discount">33%</span>
+              <span class="price">₩32,900</span>
+              <span class="orig-price">₩49,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p18')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-18/800/600" alt="항균 샤워기 필터 헤드" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3ESHOWER%20HEAD%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">주방/욕실</div>
+            <h3 class="product-name">항균 샤워기 필터 헤드</h3>
+            <div class="price-row">
+              <span class="discount">34%</span>
+              <span class="price">₩17,900</span>
+              <span class="orig-price">₩27,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p19')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-19/800/600" alt="충전식 보풀 제거기" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3ELINT%20REMOVER%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">베스트</div>
+            <h3 class="product-name">충전식 보풀 제거기</h3>
+            <div class="price-row">
+              <span class="discount">35%</span>
+              <span class="price">₩15,500</span>
+              <span class="orig-price">₩24,000</span>
+            </div>
+          </div>
+        </article>
+      
+        <article class="product-card" onclick="openDetail('p20')">
+          <img class="product-thumb" src="https://picsum.photos/seed/myshop-item-20/800/600" alt="대용량 빨래 바구니" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231e293b%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22bold%22%3ELAUNDRY%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          <div class="product-info">
+            <div class="product-cat">주방/욕실</div>
+            <h3 class="product-name">대용량 빨래 바구니</h3>
+            <div class="price-row">
+              <span class="discount">34%</span>
+              <span class="price">₩21,000</span>
+              <span class="orig-price">₩32,000</span>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 
   <!-- 2단계: 상품 상세 -->
   <section id="step-detail" class="container hidden">
-    <button class="btn" onclick="goStep('main')" style="margin-bottom:14px;">&larr; 목록으로</button>
+    <button class="btn" onclick="goStep('main')" style="margin-bottom:14px;">← 목록으로</button>
     <div class="panel">
       <div class="detail-layout">
         <div>
-          <img id="detailMainImg" class="detail-main-img" src="" alt="상품 대표 이미지" />
+          <img id="detailMainImg" class="detail-main-img" src="" alt="상품 대표 이미지">
           <div id="detailThumbs" class="thumb-strip"></div>
         </div>
         <div>
@@ -654,27 +915,27 @@
 
   <!-- 3단계: 주문/배송지 입력 -->
   <section id="step-checkout" class="container hidden">
-    <button class="btn" onclick="goStep('detail')" style="margin-bottom:14px;">&larr; 상품 상세로</button>
+    <button class="btn" onclick="goStep('detail')" style="margin-bottom:14px;">← 상품 상세로</button>
     <div class="panel">
       <h2 style="margin-top:0;">주문 / 배송 정보 입력</h2>
       <div id="checkoutSummary" style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:18px;font-size:14px;"></div>
       <form class="form-grid" onsubmit="submitOrder(event)">
         <div class="field">
           <label>주문자 이름</label>
-          <input id="ordName" required placeholder="홍길동" />
+          <input id="ordName" required="" placeholder="홍길동">
         </div>
         <div class="field">
           <label>연락처</label>
-          <input id="ordPhone" required placeholder="010-1234-5678" />
+          <input id="ordPhone" required="" placeholder="010-1234-5678">
         </div>
         <div class="field">
           <label>주소</label>
           <div class="addr-row">
-            <input id="ordZip" readonly placeholder="우편번호" style="max-width:120px;" />
+            <input id="ordZip" readonly="" placeholder="우편번호" style="max-width:120px;">
             <button type="button" class="btn btn-dark" onclick="openPostcode()">주소 검색</button>
           </div>
-          <input id="ordAddr1" readonly required placeholder="기본 주소" style="margin-top:8px;" />
-          <input id="ordAddr2" placeholder="상세 주소 입력" style="margin-top:8px;" />
+          <input id="ordAddr1" readonly="" required="" placeholder="기본 주소" style="margin-top:8px;">
+          <input id="ordAddr2" placeholder="상세 주소 입력" style="margin-top:8px;">
         </div>
         <div class="field">
           <label>결제 수단</label>
@@ -699,7 +960,32 @@
   </section>
 
   <!-- 4단 푸터 -->
-  <footer class="site-footer" id="siteFooter"></footer>
+  <footer class="site-footer" id="siteFooter">
+        <div class="footer-inner">
+          <div>
+            <h4>회사 정보</h4>
+            <p>상호명: 마이쇼핑몰</p>
+            <p>대표자: 홍길동</p>
+            <p>사업자등록번호: 000-00-00000</p>
+          </div>
+          <div>
+            <h4>고객센터</h4>
+            <p>전화: 02-0000-0000</p>
+            <p>평일 10:00 ~ 17:00</p>
+            <p>주말·공휴일 휴무</p>
+          </div>
+          <div>
+            <h4>배송 / 반품 안내</h4>
+            <p>결제 후 순차 발송</p>
+            <p>교환·반품은 수령 후 7일 이내</p>
+          </div>
+          <div>
+            <h4>이용 안내</h4>
+            <p>이용약관 · 개인정보처리방침</p>
+            <p>이메일: help@example.com</p>
+          </div>
+        </div>
+      </footer>
 
   <!-- 플로팅 독 -->
   <div class="floating-dock">
@@ -708,7 +994,7 @@
   </div>
 
   <!-- 숨김 파일 선택기 (히어로 이미지 교체용) -->
-  <input type="file" id="heroFileInput" accept="image/*" class="hidden" />
+  <input type="file" id="heroFileInput" accept="image/*" class="hidden">
 
   <!-- 관리자 모달 -->
   <div class="modal-backdrop" id="adminModal">
@@ -718,29 +1004,29 @@
         <button class="btn" onclick="closeAdmin()">닫기</button>
       </div>
 
-      <div id="adminLoginBox">
+      <div id="adminLoginBox" class="hidden">
         <div class="form-grid" style="max-width:320px;">
-          <input id="adminId" placeholder="아이디" value="admin" />
-          <input id="adminPw" type="password" placeholder="비밀번호" />
+          <input id="adminId" placeholder="아이디" value="admin">
+          <input id="adminPw" type="password" placeholder="비밀번호">
           <button class="btn btn-primary" onclick="loginAdmin()">로그인</button>
         </div>
       </div>
 
-      <div id="adminPanel" class="hidden">
+      <div id="adminPanel" class="">
         <div class="admin-tabs">
-          <button class="btn btn-dark" id="tabBtnProducts" onclick="switchAdminTab('products')">상품·가격·사진 수정</button>
-          <button class="btn" id="tabBtnSite" onclick="switchAdminTab('site')">배너·로고·푸터 수정</button>
+          <button class="btn" id="tabBtnProducts" onclick="switchAdminTab('products')">상품·가격·사진 수정</button>
+          <button class="btn btn-dark" id="tabBtnSite" onclick="switchAdminTab('site')">배너·로고·푸터 수정</button>
           <button class="btn" id="tabBtnOrders" onclick="switchAdminTab('orders')">주문 내역</button>
           <button class="btn btn-primary" onclick="downloadUpdatedIndexHtml()">수정 반영된 index.html 다운로드</button>
         </div>
 
         <!-- 탭 1: 상품 수정 -->
-        <div id="adminTabProducts">
+        <div id="adminTabProducts" class="hidden">
           <div class="admin-box">
             <div class="form-grid-2">
               <div class="field">
                 <label>수정할 상품 선택 (0번 = 1번째 상품)</label>
-                <select id="editProductSelect" onchange="loadProductIntoForm()"></select>
+                <select id="editProductSelect" onchange="loadProductIntoForm()"><option value="0">0번 · 프리미엄 리얼 헤어 토퍼</option><option value="1">1번 · 스텐 주방 칼세트 6종</option><option value="2">2번 · 규조토 흡수 발매트</option><option value="3">3번 · 무선 진공 핸디 청소기</option><option value="4">4번 · 세라믹 디너 접시 세트</option><option value="5">5번 · 스테인리스 음식물 통</option><option value="6">6번 · 초고속 미니 믹서기</option><option value="7">7번 · 호텔식 코마사 수건 10매</option><option value="8">8번 · 접이식 다용도 수납박스</option><option value="9">9번 · 무타공 욕실 선반 2단</option><option value="10">10번 · LED 터치 스탠드 조명</option><option value="11">11번 · 논슬립 실리콘 도마 3종</option><option value="12">12번 · 진공 보온 텀블러 500ml</option><option value="13">13번 · 원터치 자동 우산</option><option value="14">14번 · 극세사 먼지털이 세트</option><option value="15">15번 · 강화유리 밀폐용기 8종</option><option value="16">16번 · 다용도 철제 트롤리 3단</option><option value="17">17번 · 항균 샤워기 필터 헤드</option><option value="18">18번 · 충전식 보풀 제거기</option><option value="19">19번 · 대용량 빨래 바구니</option></select>
               </div>
               <div class="field">
                 <label>카테고리</label>
@@ -752,33 +1038,33 @@
               </div>
               <div class="field">
                 <label>상품명</label>
-                <input id="editName" />
+                <input id="editName">
               </div>
               <div class="field">
                 <label>짧은 라벨 (폴백용)</label>
-                <input id="editLabel" />
+                <input id="editLabel">
               </div>
               <div class="field">
                 <label>할인가 (원)</label>
-                <input id="editPrice" type="number" />
+                <input id="editPrice" type="number">
               </div>
               <div class="field">
                 <label>정가 (원)</label>
-                <input id="editOrigPrice" type="number" />
+                <input id="editOrigPrice" type="number">
               </div>
             </div>
 
             <div class="field" style="margin-top:12px;">
               <label>대표 이미지 경로 (mainImage)</label>
-              <input id="editMainImg" placeholder="images/products/p001_00.jpg" />
+              <input id="editMainImg" placeholder="images/products/p001_00.jpg">
             </div>
             <div class="field" style="margin-top:12px;">
               <label>썸네일 경로 목록 (쉼표로 구분)</label>
-              <input id="editThumbs" placeholder="images/products/p001_00.jpg, images/products/p001_01_t.jpg" />
+              <input id="editThumbs" placeholder="images/products/p001_00.jpg, images/products/p001_01_t.jpg">
             </div>
             <div class="field" style="margin-top:12px;">
               <label>상세 본문 이미지 경로 목록 (쉼표로 구분)</label>
-              <input id="editDetails" placeholder="images/products/p001_06_d.jpg, images/products/p001_07_d.jpg" />
+              <input id="editDetails" placeholder="images/products/p001_06_d.jpg, images/products/p001_07_d.jpg">
             </div>
 
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
@@ -791,72 +1077,72 @@
         </div>
 
         <!-- 탭 2: 배너·로고·푸터 수정 -->
-        <div id="adminTabSite" class="hidden">
+        <div id="adminTabSite" class="">
           <div class="admin-box">
             <div class="form-grid-2">
               <div class="field">
                 <label>로고 앞글자</label>
-                <input id="cfgLogoPrefix" />
+                <input id="cfgLogoPrefix">
               </div>
               <div class="field">
                 <label>로고 강조글자</label>
-                <input id="cfgLogoAccent" />
+                <input id="cfgLogoAccent">
               </div>
               <div class="field">
                 <label>히어로 이미지 경로</label>
-                <input id="cfgHeroImg" />
+                <input id="cfgHeroImg">
               </div>
               <div class="field">
                 <label>히어로 제목</label>
-                <input id="cfgHeroTitle" />
+                <input id="cfgHeroTitle">
               </div>
               <div class="field" style="grid-column:1 / -1;">
                 <label>히어로 부제</label>
-                <input id="cfgHeroSub" />
+                <input id="cfgHeroSub">
               </div>
               <div class="field">
                 <label>띠 배너 이미지 경로</label>
-                <input id="cfgStripImg" />
+                <input id="cfgStripImg">
               </div>
               <div class="field">
                 <label>띠 배너 뱃지</label>
-                <input id="cfgStripBadge" />
+                <input id="cfgStripBadge">
               </div>
               <div class="field">
                 <label>띠 배너 제목</label>
-                <input id="cfgStripTitle" />
+                <input id="cfgStripTitle">
               </div>
               <div class="field">
                 <label>띠 배너 버튼 문구</label>
-                <input id="cfgStripCta" />
+                <input id="cfgStripCta">
               </div>
               <div class="field" style="grid-column:1 / -1;">
                 <label>띠 배너 부제</label>
-                <input id="cfgStripSub" />
+                <input id="cfgStripSub">
               </div>
               <div class="field">
                 <label>상호명</label>
-                <input id="cfgCompanyName" />
+                <input id="cfgCompanyName">
               </div>
               <div class="field">
                 <label>대표자</label>
-                <input id="cfgCeoName" />
+                <input id="cfgCeoName">
               </div>
               <div class="field">
                 <label>사업자등록번호</label>
-                <input id="cfgBizNo" />
+                <input id="cfgBizNo">
               </div>
               <div class="field">
                 <label>고객센터 전화</label>
-                <input id="cfgCsPhone" />
+                <input id="cfgCsPhone">
               </div>
               <div class="field">
                 <label>운영시간</label>
-                <input id="cfgCsHours" />
+                <input id="cfgCsHours">
               </div>
               <div class="field">
                 <label>이메일</label>
-                <input id="cfgEmail" />
+                <input id="cfgEmail">
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
@@ -884,77 +1170,341 @@
   </div>
 
   <script>
-    const STORAGE_KEY_PRODUCTS = 'myshop_products_v7';
-    const STORAGE_KEY_SITE = 'myshop_site_v7';
+    const STORAGE_KEY_PRODUCTS = 'myshop_products_v96454';
+    const STORAGE_KEY_SITE = 'myshop_site_v96454';
     const STORAGE_KEY_HERO = 'myshop_hero_v7';
     const STORAGE_KEY_ORDERS = 'myshop_orders_v1';
 
     const CATEGORIES = ['홈', '베스트', '주방/욕실', '추천상품'];
 
     const DEFAULT_SITE_CONFIG = {
-      logoPrefix: '마이',
-      logoAccent: '쇼핑몰',
-      heroImg: 'images/hero/hero_01.jpg',
-      heroTitle: '매일 쓰고 싶은 생활·주방 셀렉트',
-      heroSub: '합리적인 가격과 깔끔한 구성으로 엄선한 인기 상품을 만나보세요',
-      stripImg: 'images/banners/bn_01_event.jpg',
-      stripBadge: '기획전',
-      stripTitle: '베스트 & 주방·욕실 특가 모음',
-      stripSub: '자주 찾는 인기 상품을 한눈에 비교해 보세요',
-      stripCta: '바로가기 >',
-      companyName: '마이쇼핑몰',
-      ceoName: '홍길동',
-      bizNo: '000-00-00000',
-      csPhone: '02-0000-0000',
-      csHours: '평일 10:00 ~ 17:00',
-      email: 'help@example.com'
-    };
+  "logoPrefix": "마이",
+  "logoAccent": "쇼핑몰",
+  "heroImg": "images/hero/hero_01.jpg",
+  "heroTitle": "농촌 살리기",
+  "heroSub": "합리적인 가격과 깔끔한 구성으로 엄선한 인기 상품을 만나보세요",
+  "stripImg": "images/banners/bn_01_event.jpg",
+  "stripBadge": "기획전",
+  "stripTitle": "베스트 & 주방·욕실 특가 모음",
+  "stripCta": "바로가기 >",
+  "stripSub": "자주 찾는 인기 상품을 한눈에 비교해 보세요",
+  "companyName": "마이쇼핑몰",
+  "ceoName": "홍길동",
+  "bizNo": "000-00-00000",
+  "csPhone": "02-0000-0000",
+  "csHours": "평일 10:00 ~ 17:00",
+  "email": "help@example.com"
+};
 
     // [상품명, 카테고리, 할인가, 정가, 짧은라벨]
     const CATALOG_SEED = [
-      ['프리미엄 리얼 헤어 토퍼', '베스트', 39900, 59900, 'HAIR TOPPER'],
-      ['스텐 주방 칼세트 6종', '주방/욕실', 28900, 45000, 'KNIFE SET'],
-      ['규조토 흡수 발매트', '주방/욕실', 15900, 24000, 'BATH MAT'],
-      ['무선 진공 핸디 청소기', '추천상품', 42000, 68000, 'CLEANER'],
-      ['세라믹 디너 접시 세트', '주방/욕실', 34000, 49000, 'DISH SET'],
-      ['스테인리스 음식물 통', '주방/욕실', 19800, 29000, 'FOOD BIN'],
-      ['초고속 미니 믹서기', '베스트', 25900, 39000, 'BLENDER'],
-      ['호텔식 코마사 수건 10매', '주방/욕실', 31900, 48000, 'TOWEL SET'],
-      ['접이식 다용도 수납박스', '추천상품', 22000, 33000, 'STORAGE'],
-      ['무타공 욕실 선반 2단', '주방/욕실', 14900, 22000, 'BATH RACK'],
-      ['LED 터치 스탠드 조명', '추천상품', 27500, 41000, 'LED LAMP'],
-      ['논슬립 실리콘 도마 3종', '주방/욕실', 18900, 29000, 'CUTTING BOARD'],
-      ['진공 보온 텀블러 500ml', '베스트', 16500, 25000, 'TUMBLER'],
-      ['원터치 자동 우산', '추천상품', 13900, 21000, 'UMBRELLA'],
-      ['극세사 먼지털이 세트', '주방/욕실', 11900, 18000, 'DUSTER'],
-      ['강화유리 밀폐용기 8종', '베스트', 36900, 54000, 'GLASS BOX'],
-      ['다용도 철제 트롤리 3단', '추천상품', 32900, 49000, 'TROLLEY'],
-      ['항균 샤워기 필터 헤드', '주방/욕실', 17900, 27000, 'SHOWER HEAD'],
-      ['충전식 보풀 제거기', '베스트', 15500, 24000, 'LINT REMOVER'],
-      ['대용량 빨래 바구니', '주방/욕실', 21000, 32000, 'LAUNDRY']
-    ];
+  [
+    "프리미엄 리얼 헤어 토퍼",
+    "베스트",
+    39900,
+    59900,
+    "HAIR TOPPER"
+  ],
+  [
+    "스텐 주방 칼세트 6종",
+    "주방/욕실",
+    28900,
+    45000,
+    "KNIFE SET"
+  ],
+  [
+    "규조토 흡수 발매트",
+    "주방/욕실",
+    15900,
+    24000,
+    "BATH MAT"
+  ],
+  [
+    "무선 진공 핸디 청소기",
+    "추천상품",
+    42000,
+    68000,
+    "CLEANER"
+  ],
+  [
+    "세라믹 디너 접시 세트",
+    "주방/욕실",
+    34000,
+    49000,
+    "DISH SET"
+  ],
+  [
+    "스테인리스 음식물 통",
+    "주방/욕실",
+    19800,
+    29000,
+    "FOOD BIN"
+  ],
+  [
+    "초고속 미니 믹서기",
+    "베스트",
+    25900,
+    39000,
+    "BLENDER"
+  ],
+  [
+    "호텔식 코마사 수건 10매",
+    "주방/욕실",
+    31900,
+    48000,
+    "TOWEL SET"
+  ],
+  [
+    "접이식 다용도 수납박스",
+    "추천상품",
+    22000,
+    33000,
+    "STORAGE"
+  ],
+  [
+    "무타공 욕실 선반 2단",
+    "주방/욕실",
+    14900,
+    22000,
+    "BATH RACK"
+  ],
+  [
+    "LED 터치 스탠드 조명",
+    "추천상품",
+    27500,
+    41000,
+    "LED LAMP"
+  ],
+  [
+    "논슬립 실리콘 도마 3종",
+    "주방/욕실",
+    18900,
+    29000,
+    "CUTTING BOARD"
+  ],
+  [
+    "진공 보온 텀블러 500ml",
+    "베스트",
+    16500,
+    25000,
+    "TUMBLER"
+  ],
+  [
+    "원터치 자동 우산",
+    "추천상품",
+    13900,
+    21000,
+    "UMBRELLA"
+  ],
+  [
+    "극세사 먼지털이 세트",
+    "주방/욕실",
+    11900,
+    18000,
+    "DUSTER"
+  ],
+  [
+    "강화유리 밀폐용기 8종",
+    "베스트",
+    36900,
+    54000,
+    "GLASS BOX"
+  ],
+  [
+    "다용도 철제 트롤리 3단",
+    "추천상품",
+    32900,
+    49000,
+    "TROLLEY"
+  ],
+  [
+    "항균 샤워기 필터 헤드",
+    "주방/욕실",
+    17900,
+    27000,
+    "SHOWER HEAD"
+  ],
+  [
+    "충전식 보풀 제거기",
+    "베스트",
+    15500,
+    24000,
+    "LINT REMOVER"
+  ],
+  [
+    "대용량 빨래 바구니",
+    "주방/욕실",
+    21000,
+    32000,
+    "LAUNDRY"
+  ]
+];
 
     const LOCAL_PRODUCT_MEDIA = {
-      0: {
-        mainImage: 'images/products/p001_00.jpg',
-        thumbs: [
-          'images/products/p001_00.jpg',
-          'images/products/p001_01_t.jpg',
-          'images/products/p001_02_t.jpg'
-        ],
-        details: [
-          'images/products/p001_06_d.jpg',
-          'images/products/p001_07_d.jpg'
-        ]
-      },
-      1: {
-        mainImage: 'images/products/p002_00.jpg',
-        thumbs: [
-          'images/products/p002_00.jpg'
-        ],
-        details: []
-      }
-    };
+  "0": {
+    "mainImage": "images/products/p001_00.jpg",
+    "thumbs": [
+      "images/products/p001_00.jpg",
+      "images/products/p001_01_t.jpg",
+      "images/products/p001_02_t.jpg"
+    ],
+    "details": [
+      "images/products/p001_06_d.jpg",
+      "images/products/p001_07_d.jpg"
+    ]
+  },
+  "1": {
+    "mainImage": "images/products/p002_00.jpg",
+    "thumbs": [
+      "images/products/p002_00.jpg"
+    ],
+    "details": []
+  },
+  "2": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-3/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-3/800/600",
+      "https://picsum.photos/seed/myshop-item-3-sub/800/600"
+    ],
+    "details": []
+  },
+  "3": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-4/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-4/800/600",
+      "https://picsum.photos/seed/myshop-item-4-sub/800/600"
+    ],
+    "details": []
+  },
+  "4": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-5/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-5/800/600",
+      "https://picsum.photos/seed/myshop-item-5-sub/800/600"
+    ],
+    "details": []
+  },
+  "5": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-6/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-6/800/600",
+      "https://picsum.photos/seed/myshop-item-6-sub/800/600"
+    ],
+    "details": []
+  },
+  "6": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-7/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-7/800/600",
+      "https://picsum.photos/seed/myshop-item-7-sub/800/600"
+    ],
+    "details": []
+  },
+  "7": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-8/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-8/800/600",
+      "https://picsum.photos/seed/myshop-item-8-sub/800/600"
+    ],
+    "details": []
+  },
+  "8": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-9/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-9/800/600",
+      "https://picsum.photos/seed/myshop-item-9-sub/800/600"
+    ],
+    "details": []
+  },
+  "9": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-10/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-10/800/600",
+      "https://picsum.photos/seed/myshop-item-10-sub/800/600"
+    ],
+    "details": []
+  },
+  "10": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-11/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-11/800/600",
+      "https://picsum.photos/seed/myshop-item-11-sub/800/600"
+    ],
+    "details": []
+  },
+  "11": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-12/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-12/800/600",
+      "https://picsum.photos/seed/myshop-item-12-sub/800/600"
+    ],
+    "details": []
+  },
+  "12": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-13/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-13/800/600",
+      "https://picsum.photos/seed/myshop-item-13-sub/800/600"
+    ],
+    "details": []
+  },
+  "13": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-14/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-14/800/600",
+      "https://picsum.photos/seed/myshop-item-14-sub/800/600"
+    ],
+    "details": []
+  },
+  "14": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-15/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-15/800/600",
+      "https://picsum.photos/seed/myshop-item-15-sub/800/600"
+    ],
+    "details": []
+  },
+  "15": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-16/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-16/800/600",
+      "https://picsum.photos/seed/myshop-item-16-sub/800/600"
+    ],
+    "details": []
+  },
+  "16": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-17/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-17/800/600",
+      "https://picsum.photos/seed/myshop-item-17-sub/800/600"
+    ],
+    "details": []
+  },
+  "17": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-18/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-18/800/600",
+      "https://picsum.photos/seed/myshop-item-18-sub/800/600"
+    ],
+    "details": []
+  },
+  "18": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-19/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-19/800/600",
+      "https://picsum.photos/seed/myshop-item-19-sub/800/600"
+    ],
+    "details": []
+  },
+  "19": {
+    "mainImage": "https://picsum.photos/seed/myshop-item-20/800/600",
+    "thumbs": [
+      "https://picsum.photos/seed/myshop-item-20/800/600",
+      "https://picsum.photos/seed/myshop-item-20-sub/800/600"
+    ],
+    "details": []
+  }
+};
 
     function makeSvgFallback(label, bg = '#1e293b') {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="36" font-weight="bold">${label}</text></svg>`;
@@ -1491,5 +2041,5 @@
     renderCategories();
     renderProducts();
   </script>
-</body>
-</html>
+
+</body></html>
