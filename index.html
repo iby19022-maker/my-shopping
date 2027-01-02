@@ -789,7 +789,20 @@
           'images/products/p001_06_d.jpg',
           'images/products/p001_07_d.jpg'
         ]
-      }
+      },
+// 예: 1번 상품 -> images/products/p001_00.jpg (메인), thumbs(썸네일), details(상세)
+  1: {
+    mainImage: 'images/products/p002_00.jpg',
+    thumbs: [
+      'images/products/p002_00.jpg',
+      'images/products/p002_01_t.jpg',
+      'images/products/p002_02_t.jpg'
+    ],
+    details: [
+      'images/products/p002_06_d.jpg',
+      'images/products/p002_07_d.jpg'
+  ]
+  }
     };
 
     const DEFAULT_PRODUCTS = CATALOG_SEED.map(([name, category, price, originalPrice, label], i) => {
