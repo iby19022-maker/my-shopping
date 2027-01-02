@@ -1,5 +1,5 @@
 // ▼ 새로 배포한 Apps Script 웹 앱 URL을 넣으세요
-const SYNC_URL = '여기에_웹앱_URL';
+const SYNC_URL = ORDER_WEBHOOK_URL;
 
 window.BANK_INFO = { bankName: '농협', accountNumber: '20710252021261', accountHolder: '이강일' };
 let adminPw = '';
