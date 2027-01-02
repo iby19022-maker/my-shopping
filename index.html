@@ -1764,15 +1764,24 @@
       document.getElementById('detailTotal').textContent = formatWon(getUnitPrice() * qty);
     }
 
-    function goCheckout() {
-      const opt = selectedProduct.options[selectedOptionIndex];
-      const total = getUnitPrice() * qty;
-      document.getElementById('checkoutSummary').innerHTML = `
-        <strong>${escapeHtml(selectedProduct.name)}</strong> / ${escapeHtml(opt.name)} / ${qty}개<br/>
-        결제 예정 금액: <strong style="color:var(--primary);">${formatWon(total)}</strong>
-      `;
-      goStep('checkout');
-    }
+    const ORDER_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyCs2aZiahMADJ9G9G3FT2bcY9o5dBnMot-AFk0RiWs5kZkLGAmeIGhprTwvNjfNlRw/exec'; 
+
+function goCheckout() {
+  if (!selectedProduct) return;
+
+  if (selectedProduct.externalUrl && selectedProduct.externalUrl.trim()) {
+    window.open(selectedProduct.externalUrl.trim(), '_blank', 'noopener,noreferrer');
+    return;
+  }
+
+  const opt = selectedProduct.options[selectedOptionIndex];
+  const total = getUnitPrice() * qty;
+  document.getElementById('checkoutSummary').innerHTML = `
+    <strong>${escapeHtml(selectedProduct.name)}</strong> / ${escapeHtml(opt.name)} / ${qty}개<br/>
+    결제 예정 금액: <strong style="color:var(--primary);">${formatWon(total)}</strong>
+  `;
+  goStep('checkout');
+}
 
     function openPostcode() {
       new daum.Postcode({
@@ -1784,28 +1793,45 @@
       }).open();
     }
 
-    function submitOrder(e) {
-      e.preventDefault();
-      const opt = selectedProduct.options[selectedOptionIndex];
-      const order = {
-        id: 'ORD-' + Date.now(),
-        product: selectedProduct.name,
-        option: opt.name,
-        qty,
-        total: getUnitPrice() * qty,
-        name: document.getElementById('ordName').value.trim(),
-        phone: document.getElementById('ordPhone').value.trim(),
-        address: `${document.getElementById('ordZip').value} ${document.getElementById('ordAddr1').value} ${document.getElementById('ordAddr2').value}`.trim(),
-        pay: document.getElementById('ordPay').value,
-        createdAt: new Date().toISOString()
-      };
-      const orders = JSON.parse(localStorage.getItem(STORAGE_KEY_ORDERS) || '[]');
-      orders.unshift(order);
-      localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
+    async function submitOrder(e) {
+  e.preventDefault();
+  const opt = selectedProduct.options[selectedOptionIndex];
+  const order = {
+    id: 'ORD-' + Date.now(),
+    productId: selectedProduct.id,
+    product: selectedProduct.name,
+    option: opt.name,
+    qty,
+    total: getUnitPrice() * qty,
+    name: document.getElementById('ordName').value.trim(),
+    phone: document.getElementById('ordPhone').value.trim(),
+    address: `${document.getElementById('ordZip').value} ${document.getElementById('ordAddr1').value} ${document.getElementById('ordAddr2').value}`.trim(),
+    pay: document.getElementById('ordPay').value,
+    fulfillmentStatus: '발주대기',
+    createdAt: new Date().toISOString()
+  };
 
-      document.getElementById('completeOrderId').textContent = `주문번호: ${order.id} · 결제 금액: ${formatWon(order.total)}`;
-      goStep('complete');
+  const orders = JSON.parse(localStorage.getItem(STORAGE_KEY_ORDERS) || '[]');
+  orders.unshift(order);
+  localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
+
+  if (ORDER_WEBHOOK_URL) {
+    try {
+      await fetch(ORDER_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(order)
+      });
+    } catch (err) {
+      console.warn('웹훅 전송 실패:', err);
     }
+  }
+
+  document.getElementById('completeOrderId').textContent =
+    `주문번호: ${order.id} · 결제 금액: ${formatWon(order.total)}`;
+  goStep('complete');
+}
 
     // 히어로 우클릭 / 길게 누르기 교체
     const heroImg = document.getElementById('heroImg');
