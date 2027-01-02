@@ -2183,5 +2183,33 @@ function goCheckout() {
   </script>
 
   <script src="sync.js?v=2"></script>
+<script>
+(() => {
+  const box = document.querySelector('#adminModal .modal');
+  const bar = box.firstElementChild; // 제목 줄
+  let x = 0, y = 0, start = null;
+  bar.style.cursor = 'move';
+  bar.style.userSelect = 'none';
+
+  bar.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button')) return;
+    start = { x: e.clientX - x, y: e.clientY - y };
+    bar.setPointerCapture(e.pointerId);
+  });
+  bar.addEventListener('pointermove', e => {
+    if (!start) return;
+    x = e.clientX - start.x;
+    y = e.clientY - start.y;
+    box.style.transform = `translate(${x}px, ${y}px)`;
+  });
+  ['pointerup', 'pointercancel'].forEach(t => bar.addEventListener(t, () => start = null));
+
+  // 제목 줄을 두 번 누르면 가운데로 돌아와요
+  bar.addEventListener('dblclick', () => {
+    x = y = 0;
+    box.style.transform = '';
+  });
+})();
+</script>
 
 </body></html>
