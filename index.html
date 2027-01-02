@@ -1552,15 +1552,11 @@
     const DEFAULT_PRODUCTS = buildDefaultProducts();
 
     function loadProducts() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_PRODUCTS);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
-        }
-      } catch (e) {}
-      return DEFAULT_PRODUCTS;
-    }
+  try {
+    localStorage.removeItem(STORAGE_KEY_PRODUCTS);
+  } catch (e) {}
+  return DEFAULT_PRODUCTS;
+}
 
     function saveProducts(list) {
       localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(list));
